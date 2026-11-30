@@ -117,12 +117,18 @@ public class UserInterFace {
         breadSize = promptForInt(breadSizeMenu);
         meatTopping = promptForString(meatToppingMenu);
 
-        if (meatTopping)
+        if (meatTopping.equalsIgnoreCase("steak")
+                || meatTopping.equalsIgnoreCase("ham")
+                || meatTopping.equalsIgnoreCase("salami")
+                || meatTopping.equalsIgnoreCase("roast beef")
+                || meatTopping.equalsIgnoreCase("chicken")
+                || meatTopping.equalsIgnoreCase("bacon")){
 
+        }
+        else while ( meatTopping.equalsIgnoreCase("steak")){
+            meatTopping = promptForString(meatToppingMenu);
 
-
-
-
+        }
 
 
     }
