@@ -1,4 +1,6 @@
 package com.pluralsight;
 
-public class Sides {
+public class Sides extends Product{
+
+
 }

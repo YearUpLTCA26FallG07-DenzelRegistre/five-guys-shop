@@ -1,4 +1,4 @@
 package com.pluralsight;
 
-public class Hotdog {
+public class Hotdog extends Product{
 }
