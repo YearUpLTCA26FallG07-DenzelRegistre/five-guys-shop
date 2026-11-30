@@ -6,6 +6,7 @@ public class Product {
     String name;
 
 
+
     public BigDecimal getPrice(){
 return null;
     }

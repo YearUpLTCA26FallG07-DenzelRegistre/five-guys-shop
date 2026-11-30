@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class UserInterFace {
@@ -39,8 +40,7 @@ public class UserInterFace {
     public void showHomescreen(){
 
         String homeScreenMenuText = """ 
-                Hi Welcome to Five Guys !!
-                What would you like to do?
+                Hi Welcome to Five Guys !! What would you like to do?
                 1. - New Order
                 0. - Exit
                 """;
@@ -64,12 +64,9 @@ public class UserInterFace {
     public void showOrderscreen(){
         String orderScreenMenu = """
                 What would you like ?
-                1. Add Sandwich
-                2. Add Hotdog
-                3. Add a Drink
-                4. Add Sides
-                5. Checkout
-                0. Cancel Order
+                1. Add Sandwich |2. Add Hotdog
+                3. Add a Drink  |4. Add Sides
+                5. Checkout     |0. Cancel Order
                 """;
         int choice2;
         String confrimAnswer;
@@ -83,17 +80,51 @@ public class UserInterFace {
                 case 4 -> addSides();
                 case 5 -> checkoutScreen();
                 case 0 -> {
-                    confrimAnswer = promptForString("Are you sure? ");
-                    if (confrimAnswer.equals("yes") ){
+                    confrimAnswer = promptForString("Are you Sure? (yes/no) ");
+                    if (confrimAnswer.equalsIgnoreCase("yes")){
+                        break;
+                    } else {
+                        showOrderscreen();
                     }
                 }
+
 
             }
         } while (choice2 != 0);
     }
 
     public void addSandwich(){
-        System.out.println("sandwich");
+        int bread;
+        int breadSize;
+        String meatTopping;
+
+        String breadMenu = """
+                How you want your sandwich?
+                1. White   |2. Wheat
+                3. Rye     |4. Wraps
+                """;
+        String breadSizeMenu = """
+                1. Small    |2. Medium
+                3. Large
+                """;
+        String meatToppingMenu = """
+                Which meat would you want on your sandwich?
+                steak       | ham       | salami
+                roast beef  | chicken   | bacon
+                """;
+
+        bread = promptForInt(breadMenu);
+        breadSize = promptForInt(breadSizeMenu);
+        meatTopping = promptForString(meatToppingMenu);
+
+        if (meatTopping)
+
+
+
+
+
+
+
     }
 
     public void addHotdog(){
