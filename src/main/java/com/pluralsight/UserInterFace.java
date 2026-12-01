@@ -109,26 +109,15 @@ public class UserInterFace {
                 """;
         String meatToppingMenu = """
                 Which meat would you want on your sandwich?
-                steak       | ham       | salami
-                roast beef  | chicken   | bacon
+                1. steak       |3. ham       |3. salami
+                4. roast beef  |5. chicken   |6. bacon     |7. no meat
                 """;
 
         bread = promptForInt(breadMenu);
         breadSize = promptForInt(breadSizeMenu);
         meatTopping = promptForString(meatToppingMenu);
 
-        if (meatTopping.equalsIgnoreCase("steak")
-                || meatTopping.equalsIgnoreCase("ham")
-                || meatTopping.equalsIgnoreCase("salami")
-                || meatTopping.equalsIgnoreCase("roast beef")
-                || meatTopping.equalsIgnoreCase("chicken")
-                || meatTopping.equalsIgnoreCase("bacon")){
 
-        }
-        else while ( meatTopping.equalsIgnoreCase("steak")){
-            meatTopping = promptForString(meatToppingMenu);
-
-        }
 
 
     }
