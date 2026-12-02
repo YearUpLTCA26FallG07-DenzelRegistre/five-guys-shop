@@ -126,11 +126,41 @@ public class UserInterFace {
         System.out.println("Hotdog");
     }
     public void addDrink(){
-        System.out.println("Drink");
+        // number of drinks
+        // create a loop where depending on how many drinks they have it make them pick each drink and size
+        String drinkMenu = """
+                1. Coca cola    |2. Sprite      |3. Canada dry
+                4. Fanta        |5. Dr Pepper   |6. Water
+                """;
+        String drinkSizeMenu = """
+                1. Small        |2. Medium      |3. Large
+                """;
+        int drink = promptForInt(drinkMenu);
+        int drinkSize = promptForInt(drinkSizeMenu);
+        System.out.println("Drink been added ");
     }
 
     public void addSides(){
-        System.out.println("French Fries");
+        // maybe add cookie
+        // ask number of sides
+        String sidesMenu = """
+                1. Chips    2.| French Fries
+                """;
+        String frenchFriesMenu = """
+                1. regular      |2. cajun       |3.no salt
+                """;
+        String frenchFriesSizeMenu = """ 
+                which size would you like?
+                1. Small        |2. Medium      |3. Large
+                """;
+        int sides = promptForInt(sidesMenu);
+        if (sides = 2) {
+            int frenchFries = promptForInt(frenchFriesMenu);
+            int frenchFriesSize = promptForInt(frenchFriesSizeMenu);
+            System.out.println(" French Fries been added");
+        } else {
+            System.out.println(" Chips been added");
+        }
     }
 
     public void checkoutScreen(){
