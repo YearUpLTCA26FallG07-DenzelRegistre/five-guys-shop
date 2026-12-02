@@ -104,14 +104,27 @@ public class UserInterFace {
                 3. Rye     |4. Wraps
                 """;
         String breadSizeMenu = """
-                1. Small    |2. Medium
-                3. Large
+                What size would you like your bread?
+                1. Small    |2. Medium      |3. Large
                 """;
         String meatToppingMenu = """
                 Which meat would you want on your sandwich?
                 1. steak       |3. ham       |3. salami
                 4. roast beef  |5. chicken   |6. bacon     |7. no meat
                 """;
+        String extraMeatMenu = "Would you like extra meat? (yes/no) ";
+
+        String cheeseToppingMenu = """ 
+                What Cheese would you like ?
+                1. american     |2. provolone   |3. cheddar
+                4. swiss
+                """;
+        String extraCheeseMenu = "Would you like extra cheese?(yes/no) ";
+
+        String saucesMenu = """ 
+                What sauces would you like?
+                1. Mayo     |2.  
+                """
 
         bread = promptForInt(breadMenu);
         breadSize = promptForInt(breadSizeMenu);
@@ -129,15 +142,17 @@ public class UserInterFace {
         // number of drinks
         // create a loop where depending on how many drinks they have it make them pick each drink and size
         String drinkMenu = """
+                What drink would you like?
                 1. Coca cola    |2. Sprite      |3. Canada dry
                 4. Fanta        |5. Dr Pepper   |6. Water
                 """;
         String drinkSizeMenu = """
+                What size would you like?
                 1. Small        |2. Medium      |3. Large
                 """;
         int drink = promptForInt(drinkMenu);
         int drinkSize = promptForInt(drinkSizeMenu);
-        System.out.println("Drink been added ");
+        System.out.println( drinkSize + "" + drink + " has been added.");
     }
 
     public void addSides(){
@@ -154,7 +169,7 @@ public class UserInterFace {
                 1. Small        |2. Medium      |3. Large
                 """;
         int sides = promptForInt(sidesMenu);
-        if (sides = 2) {
+        if (sides == 2) {
             int frenchFries = promptForInt(frenchFriesMenu);
             int frenchFriesSize = promptForInt(frenchFriesSizeMenu);
             System.out.println(" French Fries been added");
