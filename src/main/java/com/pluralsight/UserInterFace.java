@@ -188,7 +188,10 @@ public class UserInterFace {
         // maybe add cookie
         // ask number of sides
         String sidesMenu = """
-                1. Chips    2.| French Fries
+                1. Chips    |2. French Fries
+                """;
+        String chipsNameMenu = """
+                1. Doritos      |2. Lays        |3. Sunchips
                 """;
         String frenchFriesMenu = """
                 1. regular      |2. cajun       |3.no salt
@@ -203,8 +206,32 @@ public class UserInterFace {
             int frenchFriesSize = promptForInt(frenchFriesSizeMenu);
             System.out.println(" French Fries been added");
         } else {
-            System.out.println(" Chips been added");
+            int chipsChoice = promptForInt(chipsNameMenu);
+            String selectedName = null;
+
+            switch (chipsChoice) {
+                case 1:
+                    selectedName = "Doritos";
+                    break;
+                case 2:
+                    selectedName = "Lays";
+                    break;
+                case 3:
+                    selectedName = "Sunchips";
+                    break;
+                default:
+                    System.out.println("Error not in range");
+                    break;
+
+            }
+            if (selectedName != null ){
+                Chips chips = new Chips(selectedName);
+                System.out.println(chips.getName() + " has been added");
+            }
+
         }
+
+
     }
 
     public void checkoutScreen(){

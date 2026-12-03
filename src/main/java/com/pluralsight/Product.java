@@ -3,7 +3,7 @@ package com.pluralsight;
 import java.math.BigDecimal;
 
 public class Product {
-    String name;
+    protected String name;
 
     public Product(String name) {
         this.name = name;
