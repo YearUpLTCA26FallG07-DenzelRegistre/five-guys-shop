@@ -121,10 +121,19 @@ public class UserInterFace {
                 """;
         String extraCheeseMenu = "Would you like extra cheese?(yes/no) ";
 
+
+
+        String regularToppingsMenu = """ 
+                What topping would you like ?
+                1. Lettuce      |2. Peppers     |3. Onions      |4. Tomatoes
+                5. Jalapeños    |6. Pickles     |7. Guacamole   |8. Mushrooms |9. Done
+                """;
+
         String saucesMenu = """ 
                 What sauces would you like?
-                1. Mayo     |2.  
-                """
+                1. Mayo     |2. Mustard     |3. Ketchup     |4. Italian
+                5. Thousand island      |6. Vinaigrette     |7. Done
+                """;
 
         bread = promptForInt(breadMenu);
         breadSize = promptForInt(breadSizeMenu);
@@ -135,7 +144,27 @@ public class UserInterFace {
 
     }
 
-    public void addHotdog(){
+    public void addHotdog() {
+
+        String hotdogMeatToppingMenu = """ 
+                What meat do you want?
+                1. Beef     |2. Chicken
+                """;
+        String hotdogBreadMenu = """
+                What bread you want?
+                1. White    |2. Wheat
+                """;
+
+        String regularToppingsMenu = """ 
+                What topping would you like ?
+                1. Lettuce      |2. Peppers     |3. Onions      |4. Tomatoes
+                5. Jalapeños    |6. Pickles     |7. Guacamole   |8. Mushrooms |9. Done
+                """;
+
+        int hotdogMeat = promptForInt(hotdogMeatToppingMenu);
+        int hotdogBread = promptForInt(hotdogBreadMenu);
+        int hRegularTopping = promptForInt(regularToppingsMenu);
+
         System.out.println("Hotdog");
     }
     public void addDrink(){
@@ -152,7 +181,7 @@ public class UserInterFace {
                 """;
         int drink = promptForInt(drinkMenu);
         int drinkSize = promptForInt(drinkSizeMenu);
-        System.out.println( drinkSize + "" + drink + " has been added.");
+        System.out.println( drinkSize + " " + drink + " has been added.");
     }
 
     public void addSides(){
@@ -179,6 +208,8 @@ public class UserInterFace {
     }
 
     public void checkoutScreen(){
+
+
         System.out.println("Total prices ");
     }
 }

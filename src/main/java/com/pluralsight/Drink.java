@@ -1,4 +1,18 @@
 package com.pluralsight;
 
-public class Drink {
+import java.math.BigDecimal;
+
+public class Drink extends Product {
+
+
+
+    public Drink(String name) {
+        super(name);
+    }
+
+    @Override
+    public BigDecimal getPrice() {
+        return super.getPrice();
+    }
+
 }

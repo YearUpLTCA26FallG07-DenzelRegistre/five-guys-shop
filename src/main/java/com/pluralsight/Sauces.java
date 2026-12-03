@@ -1,4 +1,4 @@
 package com.pluralsight;
 
-public class Sauces {
+public class Sauces extends Toppings {
 }

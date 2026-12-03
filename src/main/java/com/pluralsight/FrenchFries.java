@@ -1,4 +1,4 @@
 package com.pluralsight;
 
-public class FrenchFries {
+public class FrenchFries extends Product {
 }
