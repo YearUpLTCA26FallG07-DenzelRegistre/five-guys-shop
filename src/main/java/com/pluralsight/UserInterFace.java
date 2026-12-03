@@ -50,13 +50,21 @@ public class UserInterFace {
 
         do {
             choice = promptForInt(homeScreenMenuText);
-
+            String confrimAnswer;
             switch (choice){
-                case 0 -> System.out.println("Have a Greet day!!");
                 case 1 -> showOrderscreen();
+                case 0 -> {
+                    confrimAnswer = promptForString("Are you Sure? (yes/no) ");
+                    if (confrimAnswer.equalsIgnoreCase("yes")){
+                        System.out.println("Have a Great Day! ");
+                        choice = 99;
+                    } else if (confrimAnswer.equalsIgnoreCase("no")){
+                        System.out.println("Please enter 1 to create a order.");
+                    }
+                }
                 default -> System.out.println("Invalid command, please try again. ");
             }
-        } while (choice != 0);
+        } while (choice != 99);
 
 
     }
@@ -83,7 +91,7 @@ public class UserInterFace {
                     confrimAnswer = promptForString("Are you Sure? (yes/no) ");
                     if (confrimAnswer.equalsIgnoreCase("yes")){
                         break;
-                    } else {
+                    } else if (confrimAnswer.equalsIgnoreCase("no")){
                         showOrderscreen();
                     }
                 }
@@ -179,9 +187,54 @@ public class UserInterFace {
                 What size would you like?
                 1. Small        |2. Medium      |3. Large
                 """;
-        int drink = promptForInt(drinkMenu);
+        int drinkChoice = promptForInt(drinkMenu);
+        String selectedName = null;
+        String selectedName2 = null;
         int drinkSize = promptForInt(drinkSizeMenu);
-        System.out.println( drinkSize + " " + drink + " has been added.");
+        switch (drinkChoice) {
+            case 1:
+                selectedName = "Coca cola";
+                break;
+            case 2:
+                selectedName = "Sprite";
+                break;
+            case 3:
+                selectedName = "Canada dry";
+                break;
+            case 4:
+                selectedName = "Fanta";
+                break;
+            case 5:
+                selectedName = "Dr Pepper";
+                break;
+            case 6:
+                selectedName = "Water";
+                break;
+            default:
+                System.out.println("Error not in range");
+                break;
+
+        }
+        switch (drinkSize){
+            case 1:
+                selectedName2 = "Small";
+                break;
+            case 2:
+                selectedName2 = "Medium";
+                break;
+            case 3:
+                selectedName2 = "Large";
+                break;
+            default:
+                System.out.println("Error");
+
+        }
+        if (selectedName != null && selectedName2 != null){
+            Drink drink = new Drink(selectedName,selectedName2);
+            System.out.println(drink.getSize() + " " + drink.getName() + " has been added");
+        }
+
+
     }
 
     public void addSides(){
