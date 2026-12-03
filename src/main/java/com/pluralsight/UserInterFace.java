@@ -146,6 +146,11 @@ public class UserInterFace {
         bread = promptForInt(breadMenu);
         breadSize = promptForInt(breadSizeMenu);
         meatTopping = promptForString(meatToppingMenu);
+        String extraMeat = promptForString(extraMeatMenu);
+        int cheeseTopping = promptForInt(cheeseToppingMenu);
+        String extraCheese = promptForString(extraCheeseMenu);
+        int regularToppings = promptForInt(regularToppingsMenu);
+        int sauces = promptForInt(saucesMenu);
 
 
 

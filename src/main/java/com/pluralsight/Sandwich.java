@@ -8,6 +8,7 @@ public class Sandwich extends Product {
    private Meat meat;
    private Cheese cheese;
    private Sauces sauces;
+   private RegularToppings regularToppings;
 
     public Sandwich(String name) {
         super(name);
