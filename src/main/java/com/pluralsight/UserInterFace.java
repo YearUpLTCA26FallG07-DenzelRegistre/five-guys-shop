@@ -149,6 +149,8 @@ public class UserInterFace {
         String bSelectedName = null;
         String b2SelectedName = null;
         String mSelectedName = null;
+        String cSelectedName = null;
+
 
         switch (bread) {
             case 1:
@@ -217,13 +219,35 @@ public class UserInterFace {
              System.out.println("extra meat added");
          } else if (extraMeat.equalsIgnoreCase("No")){
 
+         }
+        //american     |2. provolone   |3. cheddar
+        //4. swiss
 
+        int cheeseTopping = promptForInt(cheeseToppingMenu);
+         switch (cheeseTopping){
+             case 1:
+                 cSelectedName = "American ";
+                 break;
+             case 2:
+                 cSelectedName = "Provolone ";
+                 break;
+             case 3:
+                 cSelectedName = "Cheddar ";
+                 break;
+             case 4:
+                 cSelectedName = "Swiss ";
+                 break;
          }
 
 
-        int cheeseTopping = promptForInt(cheeseToppingMenu);
         String extraCheese = promptForString(extraCheeseMenu);
+         if (extraCheese.equalsIgnoreCase("yes")){
+             System.out.println("extra cheese added ");
+         } if (extraCheese.equalsIgnoreCase("no")){
+            System.out.println("no extra cheese");
+        }
         int regularToppings = promptForInt(regularToppingsMenu);
+
         int sauces = promptForInt(saucesMenu);
 
 
@@ -248,7 +272,13 @@ public class UserInterFace {
                 5. Jalapeños    |6. Pickles     |7. Guacamole   |8. Mushrooms |9. Done
                 """;
 
+        String hSelectedName = null;
+        
         int hotdogMeat = promptForInt(hotdogMeatToppingMenu);
+        switch (hotdogMeat){
+            case 1:
+
+        }
         int hotdogBread = promptForInt(hotdogBreadMenu);
         int hRegularTopping = promptForInt(regularToppingsMenu);
 
