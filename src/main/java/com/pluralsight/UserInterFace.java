@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+import java.lang.invoke.SwitchPoint;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -104,7 +105,7 @@ public class UserInterFace {
     public void addSandwich(){
         int bread;
         int breadSize;
-        String meatTopping;
+        int meatTopping;
 
         String breadMenu = """
                 How you want your sandwich?
@@ -144,9 +145,82 @@ public class UserInterFace {
                 """;
 
         bread = promptForInt(breadMenu);
+
+        String bSelectedName = null;
+        String b2SelectedName = null;
+        String mSelectedName = null;
+
+        switch (bread) {
+            case 1:
+                bSelectedName = "White";
+                break;
+            case 2:
+                bSelectedName = "Wheat";
+                break;
+            case 3:
+                bSelectedName = "Rye";
+                break;
+            case 4:
+                bSelectedName = "Wraps";
+                break;
+            default:
+                System.out.println("Error");
+        }
         breadSize = promptForInt(breadSizeMenu);
-        meatTopping = promptForString(meatToppingMenu);
+        switch (breadSize){
+            case 1:
+                b2SelectedName = "Small ";
+                break;
+            case 2:
+                b2SelectedName = "Medium ";
+                break;
+            case 3:
+                b2SelectedName = "Large ";
+                break;
+            default:
+                System.out.println("Error");
+
+        }
+
+        //Which meat would you want on your sandwich?
+       // 1. steak       |2. ham       |3. salami
+        //4. roast beef  |5. chicken   |6. bacon     |7. no meat
+        meatTopping = promptForInt(meatToppingMenu);
+        switch (meatTopping){
+            case 1:
+                mSelectedName = "Steak ";
+                break;
+            case 2:
+                mSelectedName = "Ham ";
+                break;
+            case 3:
+                mSelectedName = "Salami ";
+                break;
+            case 4:
+                mSelectedName = "Roast beef ";
+                break;
+            case 5:
+                mSelectedName = "Chicken ";
+                break;
+            case 6:
+                mSelectedName = "Bacon ";
+                break;
+            case 7:
+                break;
+            default:
+                System.out.println("Error");
+
+        }
+
         String extraMeat = promptForString(extraMeatMenu);
+         if (extraMeat.equalsIgnoreCase("yes")){
+             System.out.println("extra meat added");
+         } else if (extraMeat.equalsIgnoreCase("No")){
+
+
+         }
+
+
         int cheeseTopping = promptForInt(cheeseToppingMenu);
         String extraCheese = promptForString(extraCheeseMenu);
         int regularToppings = promptForInt(regularToppingsMenu);
@@ -196,6 +270,7 @@ public class UserInterFace {
         String selectedName = null;
         String selectedName2 = null;
         int drinkSize = promptForInt(drinkSizeMenu);
+        // fix drinkChoice default
         switch (drinkChoice) {
             case 1:
                 selectedName = "Coca cola";
@@ -217,7 +292,7 @@ public class UserInterFace {
                 break;
             default:
                 System.out.println("Error not in range");
-                break;
+
 
         }
         switch (drinkSize){
