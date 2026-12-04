@@ -111,8 +111,8 @@ public class UserInterFace {
         int meatTopping;
 
         String breadMenu = """
-                How you want your sandwich?
-                1. White   |2. Wheat
+                What type of bread you want?
+                1. White   |2. Wheat bread
                 3. Rye     |4. Wraps
                 """;
         String breadSizeMenu = """

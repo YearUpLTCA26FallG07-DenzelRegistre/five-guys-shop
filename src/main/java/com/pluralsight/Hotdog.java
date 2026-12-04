@@ -32,7 +32,7 @@ public class Hotdog extends Product{
             price = price.add(new BigDecimal("0.50"));
         }
 
-        
+
         for (RegularToppings t : regularToppings) {
             price = price.add(t.getPrice(1));
         }
