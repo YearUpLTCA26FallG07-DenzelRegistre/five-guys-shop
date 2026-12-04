@@ -1,15 +1,15 @@
 package com.pluralsight;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 
 public class Sandwich extends Product {
-   String bread;
-   int breadSize;
+   private String bread;
+   private int breadSize;
    private Meat meat;
    private Cheese cheese;
-   private Sauces sauces;
-   private RegularToppings regularToppings;
-
+   private ArrayList<Sauces> sauces = new ArrayList<>();
+   private ArrayList<RegularToppings> regularToppings = new ArrayList<>();
     public Sandwich(String bread, int breadSize) {
         super("Sandwich");
         this.bread = bread;
@@ -23,7 +23,7 @@ public class Sandwich extends Product {
     }
 
     public void addSauce(String sauce){
-        sauce.add(sauce);
+        sauces.add(new Sauces());
     }
 
     public void addTopping (String topping){
