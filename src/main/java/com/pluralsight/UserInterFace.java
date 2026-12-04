@@ -52,15 +52,15 @@ public class UserInterFace {
 
         do {
             choice = promptForInt(homeScreenMenuText);
-            String confrimAnswer;
+            String confirmAnswer;
             switch (choice){
                 case 1 -> showOrderscreen();
                 case 0 -> {
-                    confrimAnswer = promptForString("Are you Sure? (yes/no) ");
-                    if (confrimAnswer.equalsIgnoreCase("yes")){
+                    confirmAnswer = promptForString("Are you Sure? (yes/no) ");
+                    if (confirmAnswer.equalsIgnoreCase("yes")){
                         System.out.println("Have a Great Day! ");
                         choice = 99;
-                    } else if (confrimAnswer.equalsIgnoreCase("no")){
+                    } else if (confirmAnswer.equalsIgnoreCase("no")){
                         System.out.println("Please enter 1 to create a order.");
                     }
                 }
@@ -79,7 +79,7 @@ public class UserInterFace {
                 5. Checkout     |0. Cancel Order
                 """;
         int choice2;
-        String confrimAnswer;
+        String confirmAnswer;
         do {
 
             choice2 = promptForInt(orderScreenMenu);
@@ -90,10 +90,10 @@ public class UserInterFace {
                 case 4 -> addSides();
                 case 5 -> checkoutScreen();
                 case 0 -> {
-                    confrimAnswer = promptForString("Are you Sure? (yes/no) ");
-                    if (confrimAnswer.equalsIgnoreCase("yes")){
+                    confirmAnswer = promptForString("Are you Sure? (yes/no) ");
+                    if (confirmAnswer.equalsIgnoreCase("yes")){
                         break;
-                    } else if (confrimAnswer.equalsIgnoreCase("no")){
+                    } else if (confirmAnswer.equalsIgnoreCase("no")){
                         showOrderscreen();
                     }
                 }
@@ -146,105 +146,66 @@ public class UserInterFace {
                 5. Thousand island      |6. Vinaigrette     |7. Done
                 """;
 
-        bread = promptForInt(breadMenu);
 
-        String bSelectedName = null;
+
         String b2SelectedName = null;
         String mSelectedName = null;
         String cSelectedName = null;
 
 
-        switch (bread) {
-            case 1:
-                bSelectedName = "White";
-                break;
-            case 2:
-                bSelectedName = "Wheat";
-                break;
-            case 3:
-                bSelectedName = "Rye";
-                break;
-            case 4:
-                bSelectedName = "Wraps";
-                break;
-            default:
-                System.out.println("Error");
+        String bSelectedName = null;
+        while (bSelectedName == null) {
+            bread = promptForInt(breadMenu);
+            switch (bread) {
+                case 1: bSelectedName = "White"; break;
+                case 2: bSelectedName = "Wheat"; break;
+                case 3: bSelectedName = "Rye";   break;
+                case 4: bSelectedName = "Wraps"; break;
+                default: System.out.println("Invalid choice, try again.");
+            }
         }
-        breadSize = promptForInt(breadSizeMenu);
-        switch (breadSize){
-            case 1:
-                b2SelectedName = "Small ";
-                break;
-            case 2:
-                b2SelectedName = "Medium ";
-                break;
-            case 3:
-                b2SelectedName = "Large ";
-                break;
-            default:
-                System.out.println("Error");
 
+        breadSize = 0;
+        while (breadSize < 1 || breadSize > 3) {
+            breadSize = promptForInt(breadSizeMenu);
+            if (breadSize < 1 || breadSize > 3) {
+                System.out.println("Invalid choice, try again.");
+            }
         }
+
         Sandwich sandwich = new Sandwich(bSelectedName, breadSize);
 
+
         meatTopping = promptForInt(meatToppingMenu);
-        switch (meatTopping){
-            case 1:
-                mSelectedName = "Steak ";
-                break;
-            case 2:
-                mSelectedName = "Ham ";
-                break;
-            case 3:
-                mSelectedName = "Salami ";
-                break;
-            case 4:
-                mSelectedName = "Roast beef ";
-                break;
-            case 5:
-                mSelectedName = "Chicken ";
-                break;
-            case 6:
-                mSelectedName = "Bacon ";
-                break;
-            case 7:
-                break;
-            default:
-                System.out.println("Error");
-
+        switch (meatTopping) {
+            case 1: mSelectedName = "Steak";       break;
+            case 2: mSelectedName = "Ham";         break;
+            case 3: mSelectedName = "Salami";      break;
+            case 4: mSelectedName = "Roast beef";  break;
+            case 5: mSelectedName = "Chicken";     break;
+            case 6: mSelectedName = "Bacon";       break;
+            case 7: break;   // no meat
+            default: System.out.println("Error");
         }
-
-        String extraMeat = promptForString(extraMeatMenu);
-         if (extraMeat.equalsIgnoreCase("yes")){
-             System.out.println("extra meat added");
-         } else if (extraMeat.equalsIgnoreCase("No")){
-
-         }
-
+        if (mSelectedName != null) {
+            boolean extraMeat = promptForString(extraMeatMenu).equalsIgnoreCase("yes");
+            sandwich.setMeat(new Meat(mSelectedName, extraMeat));
+        }
 
         int cheeseTopping = promptForInt(cheeseToppingMenu);
-         switch (cheeseTopping){
-             case 1:
-                 cSelectedName = "American ";
-                 break;
-             case 2:
-                 cSelectedName = "Provolone ";
-                 break;
-             case 3:
-                 cSelectedName = "Cheddar ";
-                 break;
-             case 4:
-                 cSelectedName = "Swiss ";
-                 break;
-         }
-
-
-        String extraCheese = promptForString(extraCheeseMenu);
-         if (extraCheese.equalsIgnoreCase("yes")){
-             System.out.println("extra cheese added ");
-         } if (extraCheese.equalsIgnoreCase("no")){
-            System.out.println("no extra cheese");
+        switch (cheeseTopping) {
+            case 1: cSelectedName = "American";  break;
+            case 2: cSelectedName = "Provolone"; break;
+            case 3: cSelectedName = "Cheddar";   break;
+            case 4: cSelectedName = "Swiss";     break;
+            default: System.out.println("Error");
         }
+
+        if (cSelectedName != null) {
+            boolean extraCheese = promptForString(extraCheeseMenu).equalsIgnoreCase("yes");
+            sandwich.setCheese(new Cheese(cSelectedName, extraCheese));
+        }
+
         int topping;
         do {
             topping = promptForInt(regularToppingsMenu);
@@ -277,6 +238,8 @@ public class UserInterFace {
             }
         } while (sauce != 7);
 
+        order.add(sandwich);
+        System.out.println("Sandwich has been added");
         return sandwich;
 
     }
@@ -315,7 +278,7 @@ public class UserInterFace {
             }
         }
 
-        // bread: same pattern
+        // bread: keep asking until the choice is valid
         String breadName = null;
         while (breadName == null) {
             int hotdogBread = promptForInt(hotdogBreadMenu);
@@ -364,7 +327,7 @@ public class UserInterFace {
     }
     public void addDrink(){
         // number of drinks
-        // create a loop where depending on how many drinks they have it make them pick each drink and size
+
         String drinkMenu = """
                 What drink would you like?
                 1. Coca cola    |2. Sprite      |3. Canada dry
@@ -374,56 +337,39 @@ public class UserInterFace {
                 What size would you like?
                 1. Small        |2. Medium      |3. Large
                 """;
-        int drinkChoice = promptForInt(drinkMenu);
-        String selectedName = null;
-        String selectedName2 = null;
-        int drinkSize = promptForInt(drinkSizeMenu);
-        // fix drinkChoice default
-        switch (drinkChoice) {
-            case 1:
-                selectedName = "Coca cola";
-                break;
-            case 2:
-                selectedName = "Sprite";
-                break;
-            case 3:
-                selectedName = "Canada dry";
-                break;
-            case 4:
-                selectedName = "Fanta";
-                break;
-            case 5:
-                selectedName = "Dr Pepper";
-                break;
-            case 6:
-                selectedName = "Water";
-                break;
-            default:
-                System.out.println("Error not in range");
-
-
-        }
-        switch (drinkSize){
-            case 1:
-                selectedName2 = "Small";
-                break;
-            case 2:
-                selectedName2 = "Medium";
-                break;
-            case 3:
-                selectedName2 = "Large";
-                break;
-            default:
-                System.out.println("Error");
-
-        }
-        if (selectedName != null && selectedName2 != null){
-            Drink drink = new Drink(selectedName,selectedName2);
-            System.out.println(drink.getSize() + " " + drink.getName() + " has been added");
+        // drink: keep asking until valid
+        String drinkName = null;
+        while (drinkName == null) {
+            int drinkChoice = promptForInt(drinkMenu);
+            switch (drinkChoice) {
+                case 1: drinkName = "Coca cola";  break;
+                case 2: drinkName = "Sprite";     break;
+                case 3: drinkName = "Canada dry"; break;
+                case 4: drinkName = "Fanta";      break;
+                case 5: drinkName = "Dr Pepper";  break;
+                case 6: drinkName = "Water";      break;
+                default: System.out.println("Invalid choice, try again.");
+            }
         }
 
+        // size: keep asking until valid
+        String sizeName = null;
+        while (sizeName == null) {
+            int drinkSize = promptForInt(drinkSizeMenu);
+            switch (drinkSize) {
+                case 1: sizeName = "Small";  break;
+                case 2: sizeName = "Medium"; break;
+                case 3: sizeName = "Large";  break;
+                default: System.out.println("Invalid choice, try again.");
+            }
+        }
 
+        Drink drink = new Drink(drinkName, sizeName);
+        order.add(drink);
+        System.out.println(drink.getSize() + " " + drink.getName() + " has been added");
     }
+
+
 
     public void addSides(){
 
@@ -475,9 +421,10 @@ public class UserInterFace {
                     System.out.println("error");
             }
 
-            if (fSelectedName != null && f2SelectedName != null ){
+            if (fSelectedName != null && f2SelectedName != null) {
                 FrenchFries frenchFries1 = new FrenchFries(fSelectedName, f2SelectedName);
-                System.out.println(frenchFries1.getSize()+ " " + frenchFries1.getName() + " has been added");
+                order.add(frenchFries1);
+                System.out.println(frenchFries1.getSize() + " " + frenchFries1.getName() + " has been added");
             }
 
         } else {
@@ -499,8 +446,9 @@ public class UserInterFace {
                     break;
 
             }
-            if (selectedName != null ){
+            if (selectedName != null) {
                 Chips chips = new Chips(selectedName);
+                order.add(chips);
                 System.out.println(chips.getName() + " has been added");
             }
 

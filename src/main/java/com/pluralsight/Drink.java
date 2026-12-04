@@ -11,16 +11,17 @@ private String size;
         this.size = size;
     }
 
+    public String getSize() {
+        return size;
+    }
+
     @Override
     public BigDecimal getPrice() {
-        return super.getPrice();
-    }
-
-    public String getName(){
-        return name;
-    }
-
-    public String getSize(){
-        return size;
+        switch (size) {
+            case "Small":  return new BigDecimal("2.00");
+            case "Medium": return new BigDecimal("2.50");
+            case "Large":  return new BigDecimal("3.00");
+            default:       return BigDecimal.ZERO;
+        }
     }
 }
