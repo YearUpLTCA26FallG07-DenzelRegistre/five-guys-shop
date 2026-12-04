@@ -25,14 +25,14 @@ public class Hotdog extends Product{
 
     @Override
     public BigDecimal getPrice() {
-        BigDecimal price = new BigDecimal("4.00");   // base price (placeholder)
+        BigDecimal price = new BigDecimal("4.00");
 
-        // beef costs a bit more than chicken (placeholder, remove if not needed)
+
         if (meat.trim().equalsIgnoreCase("Beef")) {
             price = price.add(new BigDecimal("0.50"));
         }
 
-        // regular toppings are free, but this keeps it correct if that changes
+        
         for (RegularToppings t : regularToppings) {
             price = price.add(t.getPrice(1));
         }
@@ -47,6 +47,25 @@ public class Hotdog extends Product{
         return bread.trim() + " " + meat.trim() + " hotdog, toppings: " + regularToppings.size()
                 + ", sauces: " + sauces.size()
                 + String.format(", $%.2f", getPrice());
+    }
+    @Override
+    public String getDescription() {
+        StringBuilder sb = new StringBuilder(bread + " " + meat + " Hotdog");
+        if (!regularToppings.isEmpty()) {
+            sb.append("\n    Toppings: ");
+            for (int i = 0; i < regularToppings.size(); i++) {
+                if (i > 0) sb.append(", ");
+                sb.append(regularToppings.get(i).getName());
+            }
+        }
+        if (!sauces.isEmpty()) {
+            sb.append("\n    Sauces: ");
+            for (int i = 0; i < sauces.size(); i++) {
+                if (i > 0) sb.append(", ");
+                sb.append(sauces.get(i).getName());
+            }
+        }
+        return sb.toString();
     }
 }
 

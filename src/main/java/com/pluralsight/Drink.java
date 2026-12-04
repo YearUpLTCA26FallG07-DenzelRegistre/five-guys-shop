@@ -14,6 +14,14 @@ private String size;
     public String getSize() {
         return size;
     }
+    public String getName(){
+        return name;
+
+    }
+    @Override
+    public String getDescription() {
+        return size + " " + getName();
+    }
 
     @Override
     public BigDecimal getPrice() {
@@ -24,4 +32,5 @@ private String size;
             default:       return BigDecimal.ZERO;
         }
     }
+
 }

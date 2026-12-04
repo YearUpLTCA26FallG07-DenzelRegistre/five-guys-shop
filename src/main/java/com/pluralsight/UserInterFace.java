@@ -1,7 +1,5 @@
 package com.pluralsight;
 
-import java.lang.invoke.SwitchPoint;
-import java.util.ArrayList;
 import java.util.Scanner;
 
 public class UserInterFace {
@@ -79,29 +77,32 @@ public class UserInterFace {
                 5. Checkout     |0. Cancel Order
                 """;
         int choice2;
-        String confirmAnswer;
         do {
-
             choice2 = promptForInt(orderScreenMenu);
-            switch (choice2){
+            switch (choice2) {
                 case 1 -> addSandwich();
                 case 2 -> addHotdog();
                 case 3 -> addDrink();
                 case 4 -> addSides();
-                case 5 -> checkoutScreen();
-                case 0 -> {
-                    confirmAnswer = promptForString("Are you Sure? (yes/no) ");
-                    if (confirmAnswer.equalsIgnoreCase("yes")){
-                        break;
-                    } else if (confirmAnswer.equalsIgnoreCase("no")){
-                        showOrderscreen();
+                case 5 -> {
+                    if (checkoutScreen()) {
+                        choice2 = 0;               // order finished, go back to home screen
                     }
                 }
-
-
+                case 0 -> {
+                    String confirmAnswer = promptForString("Are you sure? (yes/no) ");
+                    if (confirmAnswer.equalsIgnoreCase("yes")) {
+                        order = new Order();       // throw away the order
+                        System.out.println("Order cancelled.");
+                    } else {
+                        choice2 = -1;              // stay on this screen
+                    }
+                }
+                default -> System.out.println("Invalid command, please try again.");
             }
         } while (choice2 != 0);
-    }
+    };
+
 
     public Sandwich addSandwich(){
 
@@ -457,9 +458,25 @@ public class UserInterFace {
 
     }
 
-    public void checkoutScreen(){
+    public boolean checkoutScreen() {
+        if (order.isEmpty()) {
+            System.out.println("Your order is empty. Add something first.");
+            return false;
+        }
 
+        Receipt receipt = new Receipt(order);
+        System.out.println(receipt.buildText());
 
-        System.out.println("Total prices ");
+        String confirm = promptForString("Confirm order? (yes/no) ");
+        if (confirm.equalsIgnoreCase("yes")) {
+            receipt.saveCsv();
+            order = new Order();
+            return true;
+        }
+
+        System.out.println("Order not confirmed. Going back.");
+        return false;
     }
+
+
 }

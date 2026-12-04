@@ -60,4 +60,40 @@ public class Sandwich extends Product {
         return price;
     }
 
+    @Override
+    public String getDescription() {
+        String sizeName = switch (breadSize) {
+            case 1 -> "Small";
+            case 2 -> "Medium";
+            case 3 -> "Large";
+            default -> "";
+        };
+
+        StringBuilder sb = new StringBuilder();
+        sb.append(sizeName).append(" ").append(bread).append(" Sandwich");
+
+        if (meat != null) {
+            sb.append("\n    Meat: ").append(meat.getName());
+            if (meat.isExtra()) sb.append(" (extra)");
+        }
+        if (cheese != null) {
+            sb.append("\n    Cheese: ").append(cheese.getName());
+            if (cheese.isExtra()) sb.append(" (extra)");
+        }
+        if (!regularToppings.isEmpty()) {
+            sb.append("\n    Toppings: ");
+            for (int i = 0; i < regularToppings.size(); i++) {
+                if (i > 0) sb.append(", ");
+                sb.append(regularToppings.get(i).getName());
+            }
+        }
+        if (!sauces.isEmpty()) {
+            sb.append("\n    Sauces: ");
+            for (int i = 0; i < sauces.size(); i++) {
+                if (i > 0) sb.append(", ");
+                sb.append(sauces.get(i).getName());
+            }
+        }
+        return sb.toString();
+    }
 }

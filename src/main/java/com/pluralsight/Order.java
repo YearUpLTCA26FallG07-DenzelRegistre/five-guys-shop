@@ -10,6 +10,12 @@ public class Order {
     public void add(Product product) {
         products.add(product);
     }
+    public boolean isEmpty() {
+        return products.isEmpty();
+    }
+    public void clear() {
+        products.clear();
+    }
 
     public BigDecimal getTotal() {
         BigDecimal total = BigDecimal.ZERO;

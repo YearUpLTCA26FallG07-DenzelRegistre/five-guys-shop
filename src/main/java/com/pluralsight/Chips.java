@@ -1,13 +1,21 @@
 package com.pluralsight;
 
-public class Chips extends Product {
+import java.math.BigDecimal;
 
-    public String getName() {
-        return name;
-    }
+public class Chips extends Product {
 
     public Chips(String name) {
         super(name);
     }
 
+    @Override
+    public BigDecimal getPrice() {
+        return new BigDecimal("1.50");
+    }
+
+    @Override
+    public String getDescription() {
+        return getName().trim();
+    }
 }
+
