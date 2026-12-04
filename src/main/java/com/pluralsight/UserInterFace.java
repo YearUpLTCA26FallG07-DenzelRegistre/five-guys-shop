@@ -372,30 +372,45 @@ public class UserInterFace {
                 1. Small        |2. Medium      |3. Large
                 """;
         int sides = promptForInt(sidesMenu);
-        String fSelectedName
+        String fSelectedName = null;
+        String f2SelectedName = null;
         if (sides == 2) {
             int frenchFries = promptForInt(frenchFriesMenu);
             switch (frenchFries) {
                 case 1:
-                    fSelectedName = "Regular ";
+                    fSelectedName = "Regular fries ";
                     break;
                 case 2:
-                    fSelectedName = "Cajun ";
+                    fSelectedName = "Cajun fries ";
                     break;
                 case 3:
-                    fSelectedName = "No salt ";
+                    fSelectedName = "No salt fries ";
                     break;
                 default:
                     System.out.println("Error not in range");
                     break;
 
             }
-            if (fSelectedName != null ){
-                FrenchFries frenchFries1 = new FrenchFries()
-                System.out.println(chips.getName() + " has been added");
-            }
             int frenchFriesSize = promptForInt(frenchFriesSizeMenu);
-            System.out.println(" French Fries been added");
+            switch (frenchFriesSize){
+                case 1 :
+                    f2SelectedName = "Small ";
+                    break;
+                case 2 :
+                    f2SelectedName = "Medium ";
+                    break;
+                case 3 :
+                    f2SelectedName = "Large ";
+                    break;
+                default:
+                    System.out.println("error");
+            }
+
+            if (fSelectedName != null && f2SelectedName != null ){
+                FrenchFries frenchFries1 = new FrenchFries(fSelectedName, f2SelectedName);
+                System.out.println(frenchFries1.getSize()+ " " + frenchFries1.getName() + " has been added");
+            }
+
         } else {
             int chipsChoice = promptForInt(chipsNameMenu);
             String selectedName = null;
