@@ -118,7 +118,7 @@ public class UserInterFace {
                 """;
         String meatToppingMenu = """
                 Which meat would you want on your sandwich?
-                1. steak       |3. ham       |3. salami
+                1. steak       |2. ham       |3. salami
                 4. roast beef  |5. chicken   |6. bacon     |7. no meat
                 """;
         String extraMeatMenu = "Would you like extra meat? (yes/no) ";
@@ -184,9 +184,7 @@ public class UserInterFace {
 
         }
 
-        //Which meat would you want on your sandwich?
-       // 1. steak       |2. ham       |3. salami
-        //4. roast beef  |5. chicken   |6. bacon     |7. no meat
+
         meatTopping = promptForInt(meatToppingMenu);
         switch (meatTopping){
             case 1:
@@ -220,8 +218,7 @@ public class UserInterFace {
          } else if (extraMeat.equalsIgnoreCase("No")){
 
          }
-        //american     |2. provolone   |3. cheddar
-        //4. swiss
+
 
         int cheeseTopping = promptForInt(cheeseToppingMenu);
          switch (cheeseTopping){
@@ -273,6 +270,7 @@ public class UserInterFace {
                 """;
 
         String hSelectedName = null;
+        String h2SelectedName = null;
 
         int hotdogMeat = promptForInt(hotdogMeatToppingMenu);
         switch (hotdogMeat){
@@ -287,6 +285,16 @@ public class UserInterFace {
 
         }
         int hotdogBread = promptForInt(hotdogBreadMenu);
+        switch (hotdogBread){
+            case 1 :
+                h2SelectedName = "White ";
+                break;
+            case 2 :
+                h2SelectedName = "Wheat ";
+                break;
+            default:
+                System.out.println("error");
+        }
 
         int hRegularTopping = promptForInt(regularToppingsMenu);
 

@@ -10,9 +10,12 @@ public class Sandwich extends Product {
    private Sauces sauces;
    private RegularToppings regularToppings;
 
-    public Sandwich(String name) {
-        super(name);
+    public Sandwich(String bread, int breadSize) {
+        super("Sandwich");
+        this.bread = bread;
+        this.breadSize = breadSize;
     }
+    
 
     @Override
     public BigDecimal getPrice() {
