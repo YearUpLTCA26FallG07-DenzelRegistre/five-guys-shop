@@ -10,6 +10,8 @@ public class Sandwich extends Product {
    private Cheese cheese;
    private ArrayList<Sauces> sauces = new ArrayList<>();
    private ArrayList<RegularToppings> regularToppings = new ArrayList<>();
+
+
     public Sandwich(String bread, int breadSize) {
         super("Sandwich");
         this.bread = bread;
@@ -22,12 +24,12 @@ public class Sandwich extends Product {
         this.cheese = cheese;
     }
 
-    public void addSauce(String sauce){
-        sauces.add(new Sauces());
+    public void addSauce(String name){
+        sauces.add(new Sauces(name));
     }
 
-    public void addTopping (String topping){
-        regularToppings.add(topping);
+    public void addTopping (String name){
+        regularToppings.add(new RegularToppings(name));
     }
 
     @Override
@@ -36,19 +38,24 @@ public class Sandwich extends Product {
 
         switch (breadSize){
             case 1:
-                price = BigDecimal.valueOf(5.50);
+                price = new  BigDecimal("5.50");
                 break;
             case 2:
-                price = BigDecimal.valueOf(7.00);
+                price = new  BigDecimal("7.00");
                 break;
             case 3:
-                price = BigDecimal.valueOf(8.50);
+                price = new  BigDecimal("8.50");
                 break;
         }
-        if (meat != null)   price += meat.getPrice(breadSize);
-        if (cheese != null) price += cheese.getPrice(breadSize);
-        price += regularToppings.getPrice();
-        price += sauces.getPrice();
+        if (meat != null)   price = price.add(meat.getPrice(breadSize));
+        if (cheese != null) price = price.add(cheese.getPrice(breadSize));
+
+       for (RegularToppings t : regularToppings){
+           price = price.add(t.getPrice(breadSize));
+       }
+       for (Sauces s : sauces){
+           price = price.add(s.getPrice(breadSize));
+       }
 
         return price;
     }

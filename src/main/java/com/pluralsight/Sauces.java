@@ -9,6 +9,7 @@ public class Sauces extends Toppings {
     }
 
     @Override
-    public BigDecimal getPrice(int breadSize){
+    public BigDecimal getPrice(int breadSize) {
         return BigDecimal.ZERO;
+    }
 }

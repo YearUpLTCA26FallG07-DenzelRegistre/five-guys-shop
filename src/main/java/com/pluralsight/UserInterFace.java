@@ -102,7 +102,8 @@ public class UserInterFace {
         } while (choice2 != 0);
     }
 
-    public void addSandwich(){
+    public Sandwich addSandwich(){
+
         int bread;
         int breadSize;
         int meatTopping;
@@ -183,7 +184,7 @@ public class UserInterFace {
                 System.out.println("Error");
 
         }
-
+        Sandwich sandwich = new Sandwich(bSelectedName, breadSize);
 
         meatTopping = promptForInt(meatToppingMenu);
         switch (meatTopping){
@@ -243,12 +244,39 @@ public class UserInterFace {
          } if (extraCheese.equalsIgnoreCase("no")){
             System.out.println("no extra cheese");
         }
-        int regularToppings = promptForInt(regularToppingsMenu);
+        int topping;
+        do {
+            topping = promptForInt(regularToppingsMenu);
+            switch (topping) {
+                case 1: sandwich.addTopping("Lettuce");   break;
+                case 2: sandwich.addTopping("Peppers");   break;
+                case 3: sandwich.addTopping("Onions");    break;
+                case 4: sandwich.addTopping("Tomatoes");  break;
+                case 5: sandwich.addTopping("Jalapeños"); break;
+                case 6: sandwich.addTopping("Pickles");   break;
+                case 7: sandwich.addTopping("Guacamole"); break;
+                case 8: sandwich.addTopping("Mushrooms"); break;
+                case 9: break;   // done
+                default: System.out.println("Invalid choice, try again.");
+            }
+        } while (topping != 9);
 
-        int sauces = promptForInt(saucesMenu);
+        int sauce;
+        do {
+            sauce = promptForInt(saucesMenu);
+            switch (sauce) {
+                case 1: sandwich.addSauce("Mayo");            break;
+                case 2: sandwich.addSauce("Mustard");         break;
+                case 3: sandwich.addSauce("Ketchup");         break;
+                case 4: sandwich.addSauce("Italian");         break;
+                case 5: sandwich.addSauce("Thousand Island"); break;
+                case 6: sandwich.addSauce("Vinaigrette");     break;
+                case 7: break;   // done
+                default: System.out.println("Invalid choice, try again.");
+            }
+        } while (sauce != 7);
 
-
-
+        return sandwich;
 
     }
 
