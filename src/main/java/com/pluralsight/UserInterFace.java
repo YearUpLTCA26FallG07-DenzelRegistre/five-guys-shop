@@ -6,6 +6,7 @@ import java.util.Scanner;
 
 public class UserInterFace {
 
+    private Order order = new Order();
 
     private static final Scanner scanner = new Scanner(System.in);
 
@@ -280,7 +281,7 @@ public class UserInterFace {
 
     }
 
-    public void addHotdog() {
+    public Hotdog addHotdog() {
 
         String hotdogMeatToppingMenu = """ 
                 What meat do you want?
@@ -294,39 +295,72 @@ public class UserInterFace {
         String regularToppingsMenu = """ 
                 What topping would you like ?
                 1. Lettuce      |2. Peppers     |3. Onions      |4. Tomatoes
-                5. Jalapeños    |6. Pickles     |7. Guacamole   |8. Mushrooms |9. Done
+                5. Jalapeños    |6. Pickles     |7. Mushrooms   |8. Done
+                """;
+        String hotdogSauceMenu = """
+                What sauce would you like ?
+                1. Ketchup      |2. Mustard     |3. Relish
+                4. Done
                 """;
 
-        String hSelectedName = null;
-        String h2SelectedName = null;
 
-        int hotdogMeat = promptForInt(hotdogMeatToppingMenu);
-        switch (hotdogMeat){
-            case 1:
-                hSelectedName = "Beef ";
-                break;
-            case 2:
-                hSelectedName = "Chicken ";
-                break;
-            default:
-                System.out.println("error");
-
-        }
-        int hotdogBread = promptForInt(hotdogBreadMenu);
-        switch (hotdogBread){
-            case 1 :
-                h2SelectedName = "White ";
-                break;
-            case 2 :
-                h2SelectedName = "Wheat ";
-                break;
-            default:
-                System.out.println("error");
+        // meat: keep asking until the choice is valid
+        String meatName = null;
+        while (meatName == null) {
+            int hotdogMeat = promptForInt(hotdogMeatToppingMenu);
+            switch (hotdogMeat) {
+                case 1: meatName = "Beef";    break;
+                case 2: meatName = "Chicken"; break;
+                default: System.out.println("Invalid choice, try again.");
+            }
         }
 
-        int hRegularTopping = promptForInt(regularToppingsMenu);
+        // bread: same pattern
+        String breadName = null;
+        while (breadName == null) {
+            int hotdogBread = promptForInt(hotdogBreadMenu);
+            switch (hotdogBread) {
+                case 1: breadName = "White"; break;
+                case 2: breadName = "Wheat"; break;
+                default: System.out.println("Invalid choice, try again.");
+            }
+        }
+        Hotdog hotdog = new Hotdog(breadName, meatName);
+        int topping;
+        do {
+            topping = promptForInt(regularToppingsMenu);
+            switch (topping) {
+                case 1 -> hotdog.addTopping("Lettuce");
+                case 2 -> hotdog.addTopping("Peppers");
+                case 3 -> hotdog.addTopping("Onions");
+                case 4 -> hotdog.addTopping("Tomatoes");
+                case 5 -> hotdog.addTopping("Jalapeños");
+                case 6 -> hotdog.addTopping("Pickles");
+                case 7 -> hotdog.addTopping("Mushrooms");
+                case 8 -> System.out.println("Done adding toppings.");
+                default -> System.out.println("Invalid choice, try again.");
+            }
+        } while (topping != 8);
 
-        System.out.println("Hotdog");
+        int sauce;
+        do {
+            sauce = promptForInt(hotdogSauceMenu);
+            switch (sauce) {
+                case 1: hotdog.addSauce("Ketchup"); break;
+                case 2: hotdog.addSauce("Mustard"); break;
+                case 3: hotdog.addSauce("Relish");  break;
+                case 4: System.out.println("Done adding sauce."); break;
+
+                default: System.out.println("Invalid choice, try again.");
+            }
+        } while (sauce != 4);
+
+
+        order.add(hotdog);
+        System.out.println("Hotdog has been added");
+
+        return hotdog;
+
     }
     public void addDrink(){
         // number of drinks
@@ -392,8 +426,7 @@ public class UserInterFace {
     }
 
     public void addSides(){
-        // maybe add cookie
-        // ask number of sides
+
         String sidesMenu = """
                 1. Chips    |2. French Fries
                 """;
