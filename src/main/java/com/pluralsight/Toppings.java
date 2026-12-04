@@ -1,16 +1,22 @@
 package com.pluralsight;
 
-public class Toppings {
-    String name;
-    String price;
-    String type;
-    Boolean extra;
+import java.math.BigDecimal;
 
-    public Toppings(String name, String price, String type, Boolean extra) {
+public abstract class Toppings {
+    private String name;
+    private boolean extra;
+
+    public Toppings(String name, boolean extra) {
         this.name = name;
-        this.price = price;
-        this.type = type;
         this.extra = extra;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public boolean isExtra() {
+        return extra;
+    }
+    public abstract BigDecimal getPrice(int breadSize);
 }
