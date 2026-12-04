@@ -273,13 +273,21 @@ public class UserInterFace {
                 """;
 
         String hSelectedName = null;
-        
+
         int hotdogMeat = promptForInt(hotdogMeatToppingMenu);
         switch (hotdogMeat){
             case 1:
+                hSelectedName = "Beef ";
+                break;
+            case 2:
+                hSelectedName = "Chicken ";
+                break;
+            default:
+                System.out.println("error");
 
         }
         int hotdogBread = promptForInt(hotdogBreadMenu);
+
         int hRegularTopping = promptForInt(regularToppingsMenu);
 
         System.out.println("Hotdog");
@@ -364,8 +372,28 @@ public class UserInterFace {
                 1. Small        |2. Medium      |3. Large
                 """;
         int sides = promptForInt(sidesMenu);
+        String fSelectedName
         if (sides == 2) {
             int frenchFries = promptForInt(frenchFriesMenu);
+            switch (frenchFries) {
+                case 1:
+                    fSelectedName = "Regular ";
+                    break;
+                case 2:
+                    fSelectedName = "Cajun ";
+                    break;
+                case 3:
+                    fSelectedName = "No salt ";
+                    break;
+                default:
+                    System.out.println("Error not in range");
+                    break;
+
+            }
+            if (fSelectedName != null ){
+                FrenchFries frenchFries1 = new FrenchFries()
+                System.out.println(chips.getName() + " has been added");
+            }
             int frenchFriesSize = promptForInt(frenchFriesSizeMenu);
             System.out.println(" French Fries been added");
         } else {
